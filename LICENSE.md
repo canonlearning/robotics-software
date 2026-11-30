@@ -14,7 +14,7 @@ including commercially, provided they give credit, link to the license, and
 say whether changes were made.
 
 Suggested credit: "Robotics Software Engineering, Canon Learning
-(canonlearning.ai), CC BY 4.0."
+(canonlearning.io), CC BY 4.0."
 
 ## Code
 
