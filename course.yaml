@@ -1,0 +1,22 @@
+title: Intro to Robotics Software
+description: The software a robotics engineer uses every day, taught on one simulated robot.
+
+# Where these files can be read on the web. Each lesson page links to its
+# Markdown file and its slides' file here. A fork changes this to its own
+# address.
+source: https://github.com/canonlearning/robotics-software/blob/main
+
+# For each lesson:
+#   summary   one casual sentence, shown after its title on the home page
+#   problems  the practice problems shown at its end
+#   lectures  the slide decks for teaching it in class
+lessons:
+  - id: what-is-a-robot
+    summary: a collection of services, each with different jobs.
+    problems:
+      - arm-at-a-belt
+      - two-numbers-for-the-wheels
+      - the-controller-stops
+      - thirty-centimeters-from-the-goal
+    lectures:
+      - what-is-a-robot

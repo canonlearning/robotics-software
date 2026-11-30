@@ -1,0 +1,16 @@
+{
+  "name": "robotics-software",
+  "private": true,
+  "description": "Intro to Robotics Software, a Canon Learning course.",
+  "scripts": {
+    "dev": "canon dev",
+    "build": "canon build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "canon": "github:canonlearning/canon"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

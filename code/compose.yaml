@@ -1,0 +1,11 @@
+# The course container. "docker compose up -d" starts it and leaves it
+# running, and "docker compose exec robot bash" opens a terminal in it.
+services:
+  robot:
+    build: .
+    image: robotics-software
+    command: sleep infinity
+    volumes:
+      - .:/course
+    # Docker's default shared memory is too small for camera images.
+    shm_size: 1gb

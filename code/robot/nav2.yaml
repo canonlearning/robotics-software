@@ -1,0 +1,125 @@
+# The settings for the navigation services (Nav2), cut down to what this
+# robot needs. Every service runs on the simulator's clock.
+
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: /course/robot/map.yaml
+
+# Localization: where the robot is on the map, from the lidar and the wheels.
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    scan_topic: scan
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+    laser_max_range: 3.5
+    # Correct the estimate after every 5 cm or 0.05 rad of movement.
+    update_min_d: 0.05
+    update_min_a: 0.05
+    # The map was made starting from where the robot starts, so it starts
+    # at the map's origin.
+    set_initial_pose: true
+    initial_pose: {x: 0.0, y: 0.0, z: 0.0, yaw: 0.0}
+
+# Planning: a path on the map from the robot to the goal.
+planner_server:
+  ros__parameters:
+    use_sim_time: true
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: map
+      robot_base_frame: base_footprint
+      robot_radius: 0.105
+      resolution: 0.05
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        observation_sources: scan
+        scan: {topic: /scan, data_type: "LaserScan", marking: true, clearing: true}
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.35
+        cost_scaling_factor: 4.0
+
+# Control: the speed command that keeps the robot on the path.
+controller_server:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 20.0
+    progress_checker_plugins: ["progress_checker"]
+    goal_checker_plugins: ["goal_checker"]
+    controller_plugins: ["FollowPath"]
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+    goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.10
+      yaw_goal_tolerance: 0.25
+    FollowPath:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.2
+      lookahead_dist: 0.4
+      use_velocity_scaled_lookahead_dist: false
+      rotate_to_heading_angular_vel: 1.0
+      max_angular_accel: 2.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: odom
+      robot_base_frame: base_footprint
+      robot_radius: 0.105
+      resolution: 0.05
+      rolling_window: true
+      width: 3
+      height: 3
+      plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        observation_sources: scan
+        scan: {topic: /scan, data_type: "LaserScan", marking: true, clearing: true}
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.35
+        cost_scaling_factor: 4.0
+
+# What to do when the robot is stuck: spin, back up, or wait.
+behavior_server:
+  ros__parameters:
+    use_sim_time: true
+    local_frame: odom
+    robot_base_frame: base_footprint
+
+# The task: run the planner, then the controller, and recover if one fails.
+bt_navigator:
+  ros__parameters:
+    use_sim_time: true
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+
+# Starts the services above in order and watches that they stay up.
+lifecycle_manager:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names:
+      - map_server
+      - amcl
+      - planner_server
+      - controller_server
+      - behavior_server
+      - bt_navigator
