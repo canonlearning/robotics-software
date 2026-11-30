@@ -13,8 +13,8 @@ Anyone may copy, redistribute, and adapt the material for any purpose,
 including commercially, provided they give credit, link to the license, and
 say whether changes were made.
 
-Suggested credit: "Intro to Robotics Software, Canon Learning (canonlearning.ai), CC BY
-4.0."
+Suggested credit: "Robotics Software Engineering, Canon Learning
+(canonlearning.ai), CC BY 4.0."
 
 ## Code
 

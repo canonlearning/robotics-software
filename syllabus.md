@@ -1,8 +1,8 @@
 # Syllabus
 
-| Instructor | Term | Meets | Room | Office hours | Credit |
+| Instructor | Term | Meets | Office hours | Room | Credit |
 |---|---|---|---|---|---|
-| Name, email | Fall 2027 | Tue and Thu, 2:00 to 3:15 | Building 101 | Wed, 1:00 to 2:00 | 3 hours |
+| Ethan Moosbrugger Boos, eboos3@gatech.edu | Spring 2027 | Tuesday and Thursday, 2:00 to 3:15 | Tuesday and Thursday, 3:15 to 4:00 | TBD | 3 hours |
 
 ## About
 
@@ -10,9 +10,8 @@ A robot's software is a set of programs, each with one job. This course
 covers how they are built and connected, the tools used to do it, and how
 to choose between tools.
 
-No tool is right for every robot. Most classes take one part of a robot,
-compare the options for it, and ask which fits which robot. The examples
-are real robots, and the comparisons are run on a small simulated one.
+No tool is right for every robot. Each week takes one part of a robot,
+compares the options for it, and asks which fits which robot.
 
 ## Prerequisites
 

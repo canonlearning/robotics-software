@@ -1,7 +1,10 @@
-title: Intro to Robotics Software
+title: Robotics Software Engineering
 description: >-
   An introduction to the software tools and engineering decisions behind
   robots that work outside a lab: self-driving cars, drones, spacecraft.
+  Topics are the services of a robot and the interfaces between them,
+  simulation, control, perception, planning, task orchestration,
+  localization and mapping, and learned components.
 
 # Where these files can be read on the web. Each lesson page links to its
 # Markdown file and its slides' file here. A fork changes this to its own

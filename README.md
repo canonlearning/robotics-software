@@ -1,4 +1,4 @@
-# Intro to Robotics Software
+# Robotics Software Engineering
 
 An introduction to the software tools and engineering decisions behind
 robots that work outside a lab: self-driving cars, drones, spacecraft. It
@@ -11,6 +11,8 @@ course is `docs/ROBOTICS-COURSE.md` in the engine's repository.
 
 - `course.yaml` lists the lessons, and for each one a one-sentence summary
   for the home page, its practice problems, and its lecture decks.
+- `syllabus.md` is the syllabus. It builds to a page and to a PDF for a
+  registrar.
 - `lessons/` has one Markdown file per class session. The first line is
   the title.
 - `problems/` has one Markdown file per practice problem.

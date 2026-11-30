@@ -1,7 +1,7 @@
 {
   "name": "robotics-software",
   "private": true,
-  "description": "Intro to Robotics Software, a Canon Learning course.",
+  "description": "Robotics Software Engineering, a Canon Learning course.",
   "scripts": {
     "dev": "canon dev",
     "build": "canon build",

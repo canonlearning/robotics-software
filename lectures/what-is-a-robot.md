@@ -1,6 +1,6 @@
 # What is a robot
 
-Intro to Robotics Software · Lecture slides
+Robotics Software Engineering · Lecture slides
 
 > **Notes** For the lesson "What is a robot", which is the reading. These
 > slides do not repeat it: in place of the two software stacks and the
