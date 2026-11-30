@@ -1,0 +1,39 @@
+# Builds the course and publishes it with GitHub Pages on every push to main.
+# "npm install" downloads the engine, canonlearning/canon. In a fork this
+# publishes the fork's own site.
+# The build prints the syllabus to a PDF with Google Chrome, which GitHub's
+# Ubuntu machines have installed.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
