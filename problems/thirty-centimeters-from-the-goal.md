@@ -3,19 +3,21 @@ title: Thirty centimeters from the goal
 answer: The localization service, or one of the three things it is given (the scan, the wheel turns, or the map)
 ---
 
-In the lesson's run, the pose from the localization service was never more
-than 9 cm from where the robot was.
+In the lesson's run, the pose from the localization service stayed within
+10 cm of where the robot was.
 
 On another day the robot drives a smooth path and stops, and the task
 service reports that it has arrived. The pose says that the robot is on the
-goal. A tape measure says that the robot is 30 cm from the goal.
+goal. A tape measure says that the robot is 30 cm from the goal. The goal
+was entered correctly.
 
 Use the diagram of the robot's services in the lesson.
 
-1. List the services that could be at fault.
+1. List what could be at fault: each service, and anything a service is
+   given.
 2. Say which services are not at fault, and why, even though the robot
    stopped in the wrong place.
-3. For each service on the list, give a check that shows whether it is at
+3. For each one on the list, give a check that shows whether it is at
    fault.
 
 ## Solution
@@ -41,6 +43,10 @@ The planner, the controller, and the task service are not at fault. The
 planner made a path from the pose to the goal. The controller kept the pose
 on that path. The task service reported an arrival when the pose reached
 the goal. Each one did its job with the pose it was given.
+
+The wheels are on both sides. They drove at the speeds they were given, so
+that part of their job is cleared. The wheel turns they report are still a
+suspect.
 
 ### Check each suspect
 

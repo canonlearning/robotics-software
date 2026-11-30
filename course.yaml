@@ -1,5 +1,7 @@
 title: Intro to Robotics Software
-description: The software a robotics engineer uses every day, taught on one simulated robot.
+description: >-
+  An introduction to the software tools and engineering decisions behind
+  robots that work outside a lab: self-driving cars, drones, spacecraft.
 
 # Where these files can be read on the web. Each lesson page links to its
 # Markdown file and its slides' file here. A fork changes this to its own

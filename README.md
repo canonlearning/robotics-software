@@ -1,10 +1,11 @@
 # Intro to Robotics Software
 
-A course on the software a robotics engineer uses every day, taught on one
-simulated robot, from
-[Canon Learning](https://github.com/canonlearning/canon). No lesson is
-written yet. The plan for the course is `docs/ROBOTICS-COURSE.md` in the
-engine's repository.
+An introduction to the software tools and engineering decisions behind
+robots that work outside a lab: self-driving cars, drones, spacecraft. It
+is a course from [Canon Learning](https://github.com/canonlearning/canon).
+
+The first lesson, What is a robot, is written. The plan for the rest of the
+course is `docs/ROBOTICS-COURSE.md` in the engine's repository.
 
 ## Layout
 

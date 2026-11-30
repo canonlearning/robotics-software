@@ -14,10 +14,12 @@ The arm's software has six services.
 ::visual{name="arm-diagram" arrows="none"}
 
 1. The lesson's table has five jobs: sense, estimate, plan, control, and
-   decide. Write beside each service the job it does.
+   decide. Write beside each service the job it does. A service can do
+   more than one.
 2. Copy the six boxes, and draw each interface as an arrow. Write on each
    arrow what it carries.
-3. Find the loop in the drawing, and say which part of it is not software.
+3. Find the loop that goes through the camera, and say which part of it
+   is not software.
 
 ## Solution
 
@@ -62,6 +64,10 @@ planner, the controller, and the joints, and then back to the camera. The
 last part is not software. The arm takes a bottle off the belt, so the next
 picture has one bottle fewer. The belt closes the loop, as the room does
 for the lesson's robot.
+
+The drawing has a second, shorter loop: the controller sends speeds to the
+joints, and the joints send their angles back. The arm's own motion closes
+that one.
 
 ### Compare with the lesson's robot
 
