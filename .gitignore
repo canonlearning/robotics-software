@@ -3,3 +3,5 @@ node_modules/
 # No lock file, so "npm install" always gets the newest engine.
 package-lock.json
 __pycache__/
+# Built by students in the class "The basics".
+code/basics/drive_time

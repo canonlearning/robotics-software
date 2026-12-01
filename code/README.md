@@ -31,6 +31,7 @@ There is no window to watch yet. The run is seen through its topics
 | File | Holds |
 |---|---|
 | `Dockerfile`, `compose.yaml` | The container |
+| `basics/drive_time.cpp` | A small C++ program for the class "The basics" |
 | `robot/room.xml` | The robot and its room, for MuJoCo |
 | `robot/sim.py` | The simulator service: takes a speed command, gives the lidar scan and the wheel odometry |
 | `robot/map.pgm`, `robot/map.yaml` | The map of the room, made with slam_toolbox |

@@ -25,3 +25,14 @@ lessons:
       - thirty-centimeters-from-the-goal
     lectures:
       - what-is-a-robot
+  - id: the-basics
+    summary: linux, the command line, docker, git, c++, tmux, and neovim.
+    problems:
+      - it-works-in-my-terminal
+      - the-wrong-folder
+      - which-file-is-running
+      - the-clean-merge
+      - gone-for-good
+      - four-wrong-numbers
+    lectures:
+      - the-basics

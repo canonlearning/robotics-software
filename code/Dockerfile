@@ -1,4 +1,5 @@
-# The course container: ROS 2 Jazzy, Nav2, slam_toolbox, and MuJoCo.
+# The course container: ROS 2 Jazzy, Nav2, slam_toolbox, and MuJoCo, with
+# Neovim and tmux to work in it.
 # It builds for Intel and ARM processors and needs no graphics card.
 FROM ros:jazzy-ros-base
 
@@ -9,6 +10,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-jazzy-rosbag2-storage-mcap \
     ros-jazzy-tf-transformations \
     libosmesa6 \
+    neovim \
+    tmux \
+    less \
     && rm -rf /var/lib/apt/lists/*
 
 # MuJoCo comes from pip. NumPy stays the system one, because a newer NumPy
