@@ -4,8 +4,8 @@ An introduction to the software tools and engineering decisions behind
 robots that work outside a lab: self-driving cars, drones, spacecraft. It
 is a course from [Canon Learning](https://github.com/canonlearning/canon).
 
-The first lesson, What is a robot, is written. The plan for the rest of the
-course is `docs/ROBOTICS-COURSE.md` in the engine's repository.
+The two lessons of week 1 are written: What is a robot, and The basics.
+The plan for the rest of the course is `docs/PLAN.md`.
 
 ## Layout
 
@@ -19,6 +19,8 @@ course is `docs/ROBOTICS-COURSE.md` in the engine's repository.
 - `lectures/` has one Markdown file per session: its slide deck.
 - `visuals/` has one TypeScript file per interactive visual.
 - `code/` has the course container and the robot that runs in it.
+- `docs/PLAN.md` is the plan: the schedule, each session, the grading, and
+  the picks.
 
 ## Preview
 

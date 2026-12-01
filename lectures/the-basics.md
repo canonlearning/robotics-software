@@ -76,11 +76,11 @@ The robot needs two terminals: one to run it, and one to send it a goal.
 ## Start the robot, on the left
 
 ```bash
-ros2 launch robot/robot.launch.py | tee ~/launch.log
+ros2 launch robot/robot.launch.py | tee -i ~/launch.log
 ```
 
 It is ready when it prints `Managed nodes are active`, after a few
-seconds. It then holds this side of the screen. `| tee` also saves
+seconds. It then holds this side of the screen. `| tee -i` also saves
 everything it prints in the file `~/launch.log`.
 
 ---
@@ -167,7 +167,7 @@ Esc                      stop typing
 
 ```bash
 # on the left: stop the robot, and start it again
-ros2 launch robot/robot.launch.py | tee ~/launch.log
+ros2 launch robot/robot.launch.py | tee -i ~/launch.log
 
 # on the right
 time python3 robot/goal.py 3.8 0.0
@@ -178,8 +178,9 @@ Ctrl-C stops the robot. The up arrow brings back an earlier command. The
 robot reads its settings when it starts, so it has to be started again.
 
 > **Notes** Starting again also puts the robot back in its corner. After
-> Ctrl-C, `ps -e` should show none of the robot's programs. This was not
-> checked at a real keyboard: try it before class.
+> Ctrl-C the robot's 8 programs are gone within a second, which `ps -e`
+> shows. With a plain `tee` the launch prints a long Python error as it
+> stops, and `-i` is there to prevent that.
 
 ---
 
@@ -432,8 +433,7 @@ The speed is still there. The times are gone.
 
 > **Notes** The vote's answer is B. `robot/nav2.yaml` is in the folder
 > that `compose.yaml` shares with the laptop, so it is on the laptop's
-> disk. `~/times.txt` was in the container's own folders. This was not
-> run before it was written: try it before class.
+> disk. `~/times.txt` was in the container's own folders.
 
 ---
 

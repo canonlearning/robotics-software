@@ -130,5 +130,5 @@ agents, which is easy when a codebase is set up with the right harnesses.
 What I want from an editor is fast reading, so I can swap between
 thoughts quickly.
 
-To start, run `vimtutor` in a terminal. It's a 30-minute lesson inside
+To start, run `nvim +Tutor` in a terminal. It's a 30-minute lesson inside
 the editor. Expect to be slow for a week.
