@@ -47,8 +47,8 @@ among them for a given robot with a reason.
 | Week | Session a | Session b |
 |---|---|---|
 | 1. The system | What is a robot | The basics |
-| 2. Connecting the services | Connecting the services | ROS 2: what it is made of |
-| 3. Conversations and frames | ROS 2: the shapes of a conversation | Frames: agreeing on where things are |
+| 2. The middleware and the runtime | Connecting the services | Processes and threads |
+| 3. Timing and frames | Latency and deadlines | Time and frames |
 | 4. Simulation | What is simulated, and to test what | Choosing a simulator |
 | 5. Control | From a command to a path | Comparing controllers |
 | 6. Vision | A first detection | Comparing detectors |
@@ -56,7 +56,7 @@ among them for a given robot with a reason.
 | 8. Orchestrating tasks | State machines | Nav2 and behavior trees |
 | 9. SLAM | Where is the robot | Choosing a SLAM system |
 | 10. Trusting the simulation | When the simulation is good enough | The model is the variable |
-| 11. Shipping it | Recording, debugging, and testing by replay | Open |
+| 11. Shipping it | Recording, debugging, and testing by replay | Getting it onto the robot |
 | 12. Reinforcement learning | Train it and race your controller | Break it, then ship it |
 | 13. Learned policies | Imitation: from recordings to a policy | A policy is a service |
 | 14. Language models and world models | A language model as the task service | World models as simulators |
@@ -68,7 +68,7 @@ anything worked out so far. Session 1b is the one class with laptops out.
 In every other session the "In class" line says what the room sees, and
 the instructor does the typing.
 
-- **Two open sessions** (11b and 15b) are kept open for flexibility. The course
+- **One open session** (15b) is kept open for flexibility. The course
   has no project.
 - Week 11 is the first to move or be cancelled (when the semester has a
   break week).
@@ -138,75 +138,173 @@ Every step of the class was run in the container on an Apple Silicon Mac,
 in real tmux panes. Not yet tried: the class on Windows, on an Intel
 processor, or with 8 GB of memory, and with a room of students.
 
-### Week 2: Connecting the services
+### Week 2: The middleware and the runtime
+
+Weeks 2 and 3 are the robot as a running system, below any one service:
+how data moves between services, how the programs and threads are laid
+out, how late each message is, and which clock each timestamp came from.
+The ROS 2 interface (topics, services, actions, parameters) is covered in
+part of one session, because it is documentation. The rest is what a team
+measures on its own robot, and every session measures it on the course's
+robot.
 
 #### 2a. Connecting the services
 
-- **In class:** sends a lidar scan from one program to another four ways (a
-  raw socket, MQTT, Zenoh, ROS 2) and compares what each gives and costs.
-- **Tools:** sockets, serialization, MQTT, Zenoh, DDS, ROS 2.
+- **In class:** follows the software of MIT's car in the 2007 DARPA Urban
+  Challenge, 70 programs on 10 computers, through three decisions its
+  team made, and votes on each before seeing it: how two programs agree
+  on what bytes mean, how a reader finds a sender, and what to do with a
+  message the network loses. Then sees the same three decisions as ROS 2
+  makes them.
+- **Tools:** sockets, message definitions, LCM, MQTT, Zenoh, DDS, ROS 2
+  topics, requests, actions, domains, quality of service.
 
-The question of the session: the robot is a collection of services, so how does
-data get from one to another? ROS 2 is the last third of the answer, not
-the start.
+The question of the session: the robot is a collection of services, so how
+does data get from one to another? The connection is built by hand, one
+part each time the plainer way fails, and ROS 2 comes last.
 
-1. **One program.** The lidar reader calls the wall-stop function. Why this
-   does not last: two languages, two rates, two authors, and one crash
-   takes down everything.
-2. **Two programs on one computer.** A pipe, a socket, shared memory. Bytes
-   arrive, so the two sides need to agree on what the bytes mean: a message
-   definition and a wire format.
-3. **Connecting a sensor.** A sensor arrives on a bus (serial, USB, CAN,
-   Ethernet). A driver is the service that turns the bus into messages.
-4. **Many readers.** Three services want the scan. One connection per pair
-   does not scale, so data is published to a name and read by whoever
-   subscribes. How a reader finds a writer: a list written by hand, a
-   broker in the middle, or discovery on the network.
-5. **Several computers.** A network adds delay and loss. A late camera
-   image is useless and a stop command must arrive, so delivery has
-   settings: reliable or fresh, how much to keep, how long to wait.
-6. **Middleware.** The name for the layer that does all of the above:
-   naming, discovery, the wire format, transport, and delivery settings.
-7. **The options, on the same criteria.** MQTT (a broker, built for many
-   small devices), Zenoh (no broker needed, works across networks), DDS
-   (no broker, many delivery settings, discovery by multicast), with
-   ZeroMQ and gRPC named as a socket library and a call library.
-8. **ROS 2.** Not a middleware: a layer over one (DDS or Zenoh), plus
-   shared message types, client libraries, a build system, recordings,
-   and a large set of existing services (drivers, Nav2).
-9. **What its design gains and costs.** Gains: the existing services,
-   standard messages, tools that can look at any topic, any language, and
-   a crash stays in one process. Costs: discovery that fails on some
-   networks, many delivery settings to get wrong, copies of large
-   messages between processes, a build system to learn, timing that is
-   not exact, and a new release every year. When a team does not use it:
-   a tight control loop on a microcontroller, or one fast process.
+- **The reading** sends the lidar's scan of the course's robot through a
+  socket and adds a part at each failure: framing, when a busy receiver
+  reads a scan from its middle; a message definition, when a receiver
+  reads 4-byte numbers as 8 and gets no error; topics and three ways to
+  find a publisher; a history setting, when a slow reader falls 7.3 s
+  behind; and reliability, when packets are dropped. It names the parts
+  middleware, compares a socket, MQTT, Zenoh, DDS, and LCM on them, and
+  says why this robot uses DDS under ROS 2. Its three figures play by
+  themselves.
+- **The practice problems** are three. A second program publishes a speed
+  of zero on the wheels' topic: in one recorded run the robot loses a
+  tenth of its speed and in another it crawls for 18 seconds, with no
+  error in either. A camera picture is 69 packets, so a link that drops
+  1% of packets loses half the pictures. A field is added to a message on
+  one side only, and a hash of the definition catches that and does not
+  catch a change of unit.
+- **The deck** is one class of 75 minutes on MIT's car and LCM, the
+  middleware its team wrote, with every number from the LCM paper. It has
+  six drawings, a photograph from the race, six votes, and two
+  demonstrations in the course container: a domain that keeps two robots
+  apart, and the count of discovery packets.
 
-The comparison in step 7 has not been checked against current releases.
+Measured in the course container on an Apple Silicon Mac, with the code
+in `code/connecting/`:
 
-#### 2b. ROS 2: what it is made of
+| What | Result |
+|---|---|
+| A scan between two programs on one computer, median of 200 | Socket 0.1 to 0.5 ms, MQTT and Zenoh 0.2 to 1.0 ms, ROS 2 over DDS 1.4 to 1.6 ms, over three runs |
+| Discovery packets in 20 s for 2, 4, 8, and 16 programs that send no data | Fast DDS 156, 610, 2,489, 9,665. Cyclone DDS 111, 472, 1,533, 5,799. Zenoh with its router 100, 194, 406, 1,047 |
+| A reader that takes 0.25 s for each scan, at 10 scans a second for 12 s | Keeping every scan, the scan in use is 7.3 s old at the end. Keeping 10, 1.0 s. Keeping 1, under 0.1 s |
+| Scans with 20% of packets dropped, 12 s | Best effort: 93 arrive, none over 0.1 s old. Reliable: 106 arrive, 59 over 0.1 s old, the oldest 0.91 s |
+| 200 messages with 5% of packets dropped | 191 scans, and 3 pictures of 921,600 bytes (69 packets each). Reliable: all 200 pictures, the slowest after 424 ms |
+| 200 messages with 1% of packets dropped | 199 scans and 91 pictures |
+| The robot driving to its goal with a second publisher of zero speed on `/cmd_vel` | 37 s alone. With it, 39 s at 0.17 m/s in two runs, and 55 s in a third after 18 s at 0.03 m/s |
 
-- **In class:** starts the robot of session 1b and writes a first node
-  that stops it before a wall. Sees which layer does what: the
-  middleware, the message types, the client library, the build.
-- **Tools:** topics, C++ and Python side by side, colcon.
+The runs with dropped packets were made once each, with Cyclone DDS, in a
+second container that is allowed to change its network (`--cap-add
+NET_ADMIN`), which the course container is not.
 
-### Week 3: Conversations and frames
+Not checked:
 
-#### 3a. ROS 2: the shapes of a conversation
+- Why Fast DDS loses 40 to 140 of 200 pictures between two programs on
+  one computer with no packets dropped. The size of the receive buffer is
+  the likely cause, and Docker did not allow it to be changed.
+- Why a run with two publishers on `/cmd_vel` changes from crawling to
+  driving. The simulator uses the last speed it received, so the order in
+  which the two programs' timers fire is the likely cause.
+- That Wi-Fi drops or blocks the packets DDS finds programs with. It is
+  from the report that added Zenoh to ROS 2 and was not measured.
+- The deck with a room of students, and its timing.
 
-- **In class:** decides for each exchange in the robot whether it is a stream,
-  a question, or a long task, then builds one of each and starts them
-  together.
-- **Tools:** topics, services, actions, parameters, quality of service,
-  launch.
+#### 2b. Processes and threads
 
-#### 3b. Frames: agreeing on where things are
+- **In class:** runs the same services as separate processes, then as
+  threads in one process, and measures what each costs. Then makes one
+  callback slow and watches the scan arrive late.
+- **Tools:** processes and threads, ROS 2 executors and callback groups,
+  composition, intra-process and zero-copy transport, parameters, launch
+  files.
+
+The question of the session: the robot has 8 programs, so why 8, and what
+runs where inside each one?
+
+1. **The process and thread model.** One process per service keeps a crash
+   in one place and costs a copy and a context switch per message. Threads
+   in one process share memory and share a crash. The course's robot is
+   one process per service, and the session asks whether it should be.
+2. **What runs a callback.** An executor takes waiting messages and runs
+   their callbacks. With one thread, a slow callback delays every other one
+   in the process. Callback groups and more threads fix that and allow two
+   callbacks to touch the same data at once.
+3. **Copies.** A message sent between processes is serialized, copied, and
+   read back. The cost is measured for a lidar scan and for a camera image,
+   and it grows with the size of the message. Composition puts services in
+   one process so that a message is passed without a copy, and shared
+   memory transports (Iceoryx under Zenoh or DDS) remove the copy between
+   processes.
+4. **One runtime, many robots.** A second robot (a wider base, a different
+   lidar) is a change to parameters and a launch file, not a copy of the
+   code. The session shows where the line is drawn, and what goes wrong
+   once a team forks the code for each robot.
+
+### Week 3: Timing and frames
+
+#### 3a. Latency and deadlines
+
+- **In class:** measures how old a lidar scan is when the wheel command it
+  caused reaches the wheels, as a distribution over a drive. Then measures
+  it again with the computer loaded, and with the controller's thread at a
+  higher priority.
+- **Tools:** timestamps, latency histograms, Linux scheduling policies and
+  priorities, CPU affinity, a deadline check.
+
+The question of the session: the robot reacts to a wall, so how long after
+the scan does it react, and is that always true?
+
+1. **Rates.** Each service runs at its own rate (the lidar, the
+   controller, the planner). A message waits for the next run of the
+   service that reads it, so the wait adds up along a chain.
+2. **End-to-end latency.** From the scan to the wheels, measured with a
+   timestamp at each end. It is a distribution, and the slowest 1 in 100 is
+   what hits the wall, not the average.
+3. **Jitter and load.** The same drive with the processor busy (a second
+   program, a recording). The average barely moves and the slowest runs get
+   much slower.
+4. **Real time.** What a scheduler does with priorities, what a real-time
+   policy and a pinned CPU change, and what they cannot fix (a callback
+   that takes too long). A real-time kernel is named, and not used.
+5. **Deadlines.** A check that every command left within its budget, a
+   count of the misses, and latency as a number that must pass before a
+   release, the way a test must.
+
+The simulator's wheel command has no timestamp (Nav2 publishes a plain
+`Twist`), so the course's simulator stamps it when it arrives. The probe is
+written and measured in the container before the reading is.
+
+#### 3b. Time and frames
 
 - **In class:** tries to use a lidar reading in another service without a
-  shared frame, then with one. Meets a robot whose lidar is mounted
-  backward, which is the bug hunted in session 11a.
-- **Tools:** tf2, URDF, Rerun's 3D view.
+  shared frame, then with one, then with a scan that is 100 milliseconds
+  old while the robot turns. Meets a robot whose lidar is mounted backward,
+  which is the bug hunted in session 11a.
+- **Tools:** clocks, timestamps, simulated time, tf2, URDF, Rerun's 3D
+  view.
+
+The question of the session: two services talk about the same wall, so
+how do they agree on where it is and when it was seen?
+
+1. **Clocks.** Each part has its own: the sensor, the computer, the
+   simulator, the flight controller of a drone. The course's robot already
+   has two, the simulator's time and the computer's.
+2. **Which time is on a message.** When the sensor saw it, when the driver
+   read it, or when it arrived. Mixing them gives the wrong answer with no
+   error.
+3. **Agreeing on the time.** PTP across a network, a pulse once a second
+   from GPS, and a trigger line to a camera, named with what each one fixes.
+   A log with several clocks is lined up after the fact.
+4. **Frames.** The lidar's frame, the robot's, the map's. A transform says
+   where one is in another, and URDF describes the fixed ones.
+5. **Frames in time.** The robot moves while the scan is taken, so tf2 asks
+   where the lidar was at the scan's time, not now. A late scan with the
+   current transform puts the wall in the wrong place.
 
 ### Week 4: Simulation
 
@@ -351,6 +449,13 @@ that every method of 6b replaces. Turning a pixel into a position (the
 camera model, calibration, depth, and the camera's frame) is the part
 they all keep.
 
+Calibration belongs to one robot, not to the software. Each camera's lens
+and mount differ a little, so a fleet measures them for each robot at the
+factory and keeps them as data that the robot loads at start, beside the
+configuration of session 2b. A robot that loads another robot's
+calibration reports positions that are wrong with no error, which the
+session shows on the red box.
+
 #### 6b. Comparing detectors
 
 - **In class:** runs the same task on the same scenes under each kind of
@@ -488,6 +593,14 @@ of the simulation are varied over their plausible range. A result that
 holds can be trusted from simulation. A result that flips needs a better
 simulator or the robot.
 
+The session ends one level closer to the robot: hardware in the loop,
+which week 4 named. The robot's software runs on a small board of the kind
+a robot carries, against the simulator on the instructor's laptop over a
+cable, and the latency probe of session 3a is run again. The bench is
+described as a team builds one: simulated sensors fed to the real
+computer, timestamps on both sides, and a run on the bench that must pass
+before a release. This needs a board, and has not been tried.
+
 #### 10b. The model is the variable
 
 - **In class:** runs the MPPI of 5b through three models: the hand-written
@@ -519,8 +632,11 @@ session gives the table that weeks 12 to 15 fill in.
 
 - **In class:** records a run of the robot with the backward lidar, opens it
   in Rerun, and finds the bug. Then replays the recording into one node at
-  a time with a launch file, and checks that node's output.
-- **Tools:** bag files, Rerun, gdb, bag replay, launch files.
+  a time with a launch file, and checks that node's output. Then records
+  everything at full rate while the latency probe of session 3a runs, and
+  sees what the recording costs the controller.
+- **Tools:** bag files, MCAP, the recorder's snapshot mode, Rerun, gdb,
+  bag replay, launch files.
 
 The session opens with debugging, because a recording is the tool for
 both. A system of many services cannot be paused and stepped through like
@@ -563,11 +679,60 @@ one node at a time, and check that node's output.
 The recordings come from the simulator. The session teaches the idea, which
 is the same with recordings from a real robot.
 
+A recording on a real robot is made on the robot, and it competes with
+the robot's own software for the processor and the disk. The session
+covers four parts of it:
+
+- **The cost.** Writing every message at full rate takes processor time
+  and disk bandwidth, and the probe of 3a shows whether the controller's
+  slowest runs get slower.
+- **The budget.** Each topic's size times its rate gives the bytes a
+  second, which says how long the disk lasts and which topics are left out
+  or thinned.
+- **A ring buffer.** The robot keeps the last minute in memory and writes
+  it to disk only when something goes wrong (a fault, a hard stop, a
+  button), so the moment before the failure is saved without recording
+  the whole day.
+- **Integrity.** A log is trusted only if it shows its own gaps: dropped
+  messages are counted, and a log cut off by a power loss can still be
+  read up to the cut.
+
+Whether the Jazzy recorder's snapshot mode does the ring buffer as
+described has not been checked in the container.
+
 The session ends with where the replays run: in the course container, on
 every push, with a failed replay's output recording kept to open in Rerun.
 This takes a few minutes and is not a session of its own.
 
-#### 11b. Open
+#### 11b. Getting it onto the robot
+
+- **In class:** builds the course's image for a second processor, builds
+  it twice and compares the two, tags a release, and walks through an
+  update to a fleet that goes wrong on some robots and is rolled back.
+- **Tools:** Docker Buildx, cross-compilation, image tags and digests,
+  A/B updates (RAUC or Mender), Yocto named.
+
+The question of the session: the software works on the laptop, so how does
+the same software reach 50 robots, and how does a team know which version
+each one runs?
+
+1. **Another processor.** A robot's computer is often an ARM board, and
+   the code is built for it on a faster machine. The course's image already
+   builds for both kinds, because students' laptops are both.
+2. **The same build twice.** A release is a fixed artifact: the same
+   source gives the same image, every dependency is pinned, and the
+   version is written into every log. A robot that runs "the latest" runs
+   something nobody can name.
+3. **Updating in the field.** A robot keeps two copies of its software,
+   updates the one it is not running, and starts the old one again if the
+   new one fails to come up. A robot that cannot reach the network is
+   updated when it can.
+4. **A fleet.** An update goes to a few robots first, and to the rest only
+   when those still pass. The session shows the update that failed on one
+   model of robot and what the staged rollout saved.
+5. **The image the robot runs.** A container on a general-purpose Linux,
+   or an operating system built for the one board (Yocto, Buildroot), and
+   what each costs in start time, size, and control.
 
 ### Week 12: Reinforcement learning
 
@@ -624,14 +789,25 @@ so the session sets them side by side.
 
 - **In class:** runs a small pretrained action model as a server with a client
   stepping a prepared MuJoCo task. Varies the chunk length and an injected
-  delay, then shifts the camera and watches success drop.
-- **Tools:** LeRobot's policy server, a small action model (SmolVLA).
+  delay, then shifts the camera and watches success drop. Then runs the
+  same model with its weights at lower precision, and measures success
+  and the time per chunk at each.
+- **Tools:** LeRobot's policy server, a small action model (SmolVLA),
+  quantization, TensorRT and other embedded runtimes named.
 
 An action model takes images, an instruction, and the robot's state, and
 returns a chunk of about 50 future actions. From the course's point of
 view it is one more service, with an interface, a rate, and a latency
 budget. The model runs on the student's own machine and not in the
 container, and this has not been tried on an 8 GB laptop.
+
+A robot carries a small computer with an accelerator (an NVIDIA Jetson, a
+Qualcomm or Hailo chip), not a graphics card. A model is fitted to it by
+quantizing: storing its weights in 8 bits or fewer instead of 32. The
+model gets smaller and faster and a little less accurate, and the only way
+to know how much less is to measure success on the task, not on a
+benchmark. Whether SmolVLA can be quantized this way in LeRobot has not
+been checked.
 
 ### Week 14: Language models and world models
 
@@ -682,8 +858,15 @@ cart, a sidewalk delivery robot, a drone, a home robot, a legged robot on
 rough ground). For each, the choices the course compared are made again
 on the same criteria: the middleware, the simulator and its level of
 fidelity, the controller, the detector, the planner, how tasks are
-orchestrated, the SLAM system, and which pieces are learned and which are
-written. What works for one case and not for another is said out loud.
+orchestrated, the SLAM system, which pieces are learned and which are
+written, and the computer it carries. What works for one case and not for
+another is said out loud.
+
+The computer is chosen last because every other choice sets what it needs.
+The latency budget of session 3a and the models of weeks 6 and 13 set the
+processing it needs, and the robot sets the power, the heat it can shed,
+and the weight it can carry. A drone that adds a heavier computer flies a
+shorter time, so the choice of detector is also a choice of flight time.
 
 It returns to the system diagram of session 1a. In the cases where a
 learned policy fits, the diagram shows what stays around it: frames,
@@ -726,7 +909,9 @@ The course teaches concepts and judgment, and too much code buries them.
 
 - The robot is simulated only: a TurtleBot3 Burger model in MuJoCo.
 - ROS 2 Jazzy, in one course container, with Nav2, slam_toolbox, MuJoCo,
-  Neovim, and tmux. Students build it in session 1b.
+  Neovim, and tmux. Students build it in session 1b. Fast DDS is the
+  middleware. Cyclone DDS, Zenoh, and an MQTT broker are in the container
+  for session 2a.
 - Rerun is the viewer. RViz is used in the Nav2 and SLAM sessions, where a
   goal or a starting pose is set by hand.
 

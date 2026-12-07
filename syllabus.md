@@ -58,14 +58,14 @@ slides are free on the course site.
 
 ## Schedule
 
-Two classes a week for 15 weeks. Two classes are open, and week 11 moves
+Two classes a week for 15 weeks. One class is open, and week 11 moves
 first when the term has a break.
 
 | | Week | First class | Second class |
 |---|---|---|---|
 | 1 | The system | What is a robot | The basics |
-| 2 | Connecting the services | Connecting the services | ROS 2: what it is made of |
-| 3 | Conversations and frames | ROS 2: the shapes of a conversation | Frames: agreeing on where things are |
+| 2 | The middleware and the runtime | Connecting the services | Processes and threads |
+| 3 | Timing and frames | Latency and deadlines | Time and frames |
 | 4 | Simulation | What is simulated, and to test what | Choosing a simulator |
 | 5 | Control | From a command to a path | Comparing controllers |
 | 6 | Vision | A first detection | Comparing detectors |
@@ -73,7 +73,7 @@ first when the term has a break.
 | 8 | Orchestrating tasks | State machines | Nav2 and behavior trees |
 | 9 | SLAM | Where is the robot | Choosing a SLAM system |
 | 10 | Trusting the simulation | When the simulation is good enough | The model is the variable |
-| 11 | Shipping it | Recording, debugging, and testing by replay | Open |
+| 11 | Shipping it | Recording, debugging, and testing by replay | Getting it onto the robot |
 | 12 | Reinforcement learning | Train it and race your controller | Break it, then ship it |
 | 13 | Learned policies | Imitation: from recordings to a policy | A policy is a service |
 | 14 | Language models and world models | A language model as the task service | World models as simulators |
