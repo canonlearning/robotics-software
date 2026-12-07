@@ -32,6 +32,12 @@ There is no window to watch yet. The run is seen through its topics
 |---|---|
 | `Dockerfile`, `compose.yaml` | The container |
 | `basics/drive_time.cpp` | A small C++ program for the class "The basics" |
+| `connecting/socket_send.py`, `socket_receive.py` | A scan sent through a socket, and what each read returns |
+| `connecting/scan_talker.py`, `scan_listener.py` | A scan sent as a ROS 2 topic, with the delivery settings as arguments |
+| `connecting/bench.py` | Times a message over a socket, MQTT, Zenoh, and ROS 2 |
+| `connecting/second_commander.py` | A second publisher on `/cmd_vel`, for the problem "Two programs send the wheels a speed" |
+| `connecting/idle_node.py` | A ROS 2 node that sends nothing, for counting discovery packets |
+| `connecting/save_scan.py`, `scan.txt` | One scan saved from the simulator, which the others send |
 | `robot/room.xml` | The robot and its room, for MuJoCo |
 | `robot/sim.py` | The simulator service: takes a speed command, gives the lidar scan and the wheel odometry |
 | `robot/map.pgm`, `robot/map.yaml` | The map of the room, made with slam_toolbox |

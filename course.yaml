@@ -36,3 +36,11 @@ lessons:
       - four-wrong-numbers
     lectures:
       - the-basics
+  - id: connecting-the-services
+    summary: sockets, message definitions, topics, delivery settings, middleware, and ros 2.
+    problems:
+      - two-programs-send-a-speed
+      - three-pictures-of-200
+      - one-side-is-upgraded
+    lectures:
+      - connecting-the-services
