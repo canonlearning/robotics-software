@@ -78,6 +78,30 @@ are not repeated here.
 - A new lesson that copies the shape of the last one without a reason from
   its own material.
 
+## Where the author comes in
+
+The author hands a session over to be built, and expects to be asked
+back. An agent is reliable on whether a thing is true and whether it
+renders. It is weak on whether it is interesting, and that is where the
+author's judgment is worth more than another pass.
+
+- Before reporting, read the reading, the problems, and the deck as a
+  person who has never seen them. Say what is dull, long, or heavy with
+  text along with what is wrong. Each of these was found on such a read
+  in "Connecting the services", and each time only after the author
+  asked for it.
+- Ask the author where a person's experience or taste would make the
+  work more compelling, and ask early. The places it has mattered:
+  - Which case to tell the lesson through, and whether the author has
+    seen it happen on a real robot.
+  - Whether a practice problem is interesting or only correct.
+  - Whether a slide or a figure holds the eye, and where a photograph
+    belongs.
+  - What a student will find surprising, and what they already know.
+  - How much is enough: the length of a reading, the number of problems.
+- Ask a few pointed questions with a pick, not a general "any feedback".
+  Then carry on with what does not depend on the answer.
+
 ## Writing
 
 - American spelling. No em dashes. No "e.g.," or "i.e.,".
